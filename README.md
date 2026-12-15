@@ -1,1 +1,189 @@
-# pgcp-ops
+
+# AI Compute Platforms, Applications & Trends
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Apache Spark](https://img.shields.io/badge/Apache_Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)
+![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
+
+## Overview
+
+This repository contains classroom practicals, lab assignments,
+implementation exercises, and hands-on experiments for the
+**AI Compute Platforms, Applications & Trends** module of the
+**Post Graduate Certificate Programme in Artificial Intelligence
+(PGCP-AI), C-DAC**.
+
+The module focuses on distributed computing, large-scale data
+processing, machine learning deployment, containerization,
+DevOps, CI/CD pipelines, and cloud computing for AI/ML applications.
+
+## Module Details
+
+| Parameter | Details |
+|---|---|
+| Programme | PGCP-AI |
+| Module | AI Compute Platforms, Applications & Trends |
+| Batch | August 2026 |
+| Total Duration | 180 Hours |
+| Theory | 60 Hours |
+| Laboratory | 60 Hours |
+| Self-Learning | 60 Hours |
+| Total Sessions | 26 |
+
+## Syllabus
+
+### Part I — PySpark and Distributed Computing
+
+| Sessions | Topics |
+|---|---|
+| 1–2 | Apache Spark, Hadoop Streaming, RDDs, SparkContext, SparkSession, DataFrames |
+| 3–4 | Exploratory Data Analysis and ETL using PySpark |
+| 5 | Apache Kafka and Spark Streaming |
+| 6 | Kafka Producers, Consumers and Kafka Connect |
+| 7 | Machine Learning using Spark MLlib |
+| 8 | Deep Learning using Spark and FastAPI Model Deployment |
+| 9 | Spark SQL |
+| 10 | Database Integration and Workflow Execution |
+
+### Part II — DevOps for AI/ML
+
+| Sessions | Topics |
+|---|---|
+| 11–12 | Version Control, Git and GitHub |
+| 13–14 | Docker, Containers, Images and Networking |
+| 15–16 | Kubernetes, Pods, Deployments and Services |
+| 17–18 | Continuous Integration and Deployment using Jenkins |
+| 19–20 | Cloud Computing Fundamentals and Cloud Providers |
+| 21–22 | SaaS, PaaS, IaaS and Cloud Monitoring |
+| 23–24 | Cloud Deployment, Pricing and Compute Services |
+| 25–26 | Cloud Computing Platforms for AI/ML |
+
+## Repository Structure
+
+```text
+pgcp-ops/
+├── DAY1/
+│   ├── data.txt
+│   ├── ex1.py
+│   ├── ex02.py
+│   ├── ex03_mapper.py
+│   └── ex03_reducer.py
+├── .gitignore
+└── README.md
+```
+
+The repository is organized into day-wise directories.
+Additional practicals, datasets, assignments, configuration
+files and deployment scripts will be added as the module progresses.
+
+## Practical Progress
+
+| Day | Topics | Directory |
+|---|---|---|
+| Day 01 | Python and MapReduce Exercises | [DAY1](./DAY1/) |
+
+## Technologies and Tools
+
+### Programming and Data Processing
+
+- Python
+- SQL
+- Apache Hadoop
+- Apache Spark
+- PySpark
+- Spark SQL
+- Apache Kafka
+
+### Machine Learning and Model Serving
+
+- Spark MLlib
+- Deep Learning
+- FastAPI
+- REST APIs
+
+### DevOps and Infrastructure
+
+- Git and GitHub
+- Docker
+- Kubernetes
+- Jenkins
+- Linux
+- Bash
+
+### Cloud Computing
+
+- Amazon Web Services (AWS)
+- Microsoft Azure
+- Google Cloud Platform (GCP)
+
+## Environment Setup
+
+### Prerequisites
+
+- Python
+- Java Development Kit (compatible with the installed Spark version)
+- Git
+- Python package manager (pip)
+
+Docker, Kubernetes, Kafka and Jenkins will be configured
+as their respective practical sessions progress.
+
+### Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Linux/macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### Install Python Dependencies
+
+Install dependencies as required by individual practicals.
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install pyspark pandas numpy
+```
+
+### Run a Practical
+
+```bash
+cd DAY1
+python ex1.py
+```
+
+## Learning Objectives
+
+- Understand distributed computing and parallel data processing.
+- Implement MapReduce and PySpark applications.
+- Perform large-scale data analysis and ETL operations.
+- Build real-time data processing pipelines using Kafka and Spark.
+- Develop machine learning pipelines using Spark MLlib.
+- Expose trained machine learning models through FastAPI.
+- Containerize applications using Docker.
+- Deploy and orchestrate applications using Kubernetes.
+- Automate software delivery using CI/CD pipelines.
+- Explore cloud infrastructure and AI/ML services.
+
+## Evaluation Pattern
+
+| Component | Weightage |
+|---|---:|
+| Theory Examination | 40% |
+| Laboratory Examination | 40% |
+| Internal Assessment | 20% |
+| Total | 100% |
