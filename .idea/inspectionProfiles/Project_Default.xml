@@ -1,0 +1,37 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="nvidia-cublas" />
+          <option value="nvidia-cuda-cccl" />
+          <option value="nvidia-cuda-cupti" />
+          <option value="nvidia-cuda-nvrtc" />
+          <option value="nvidia-cuda-runtime" />
+          <option value="nvidia-cudnn-cu13" />
+          <option value="nvidia-cufft" />
+          <option value="nvidia-cufile" />
+          <option value="nvidia-cusolver" />
+          <option value="nvidia-cusparse" />
+          <option value="nvidia-cusparselt-cu13" />
+          <option value="nvidia-nccl-cu13" />
+          <option value="nvidia-nvjitlink" />
+          <option value="nvidia-nvshmem-cu13" />
+          <option value="nvidia-nvtx" />
+          <option value="cuda-toolkit" />
+          <option value="setuptools" />
+          <option value="torch" />
+          <option value="triton" />
+        </list>
+      </option>
+    </inspection_tool>
+    <inspection_tool class="PyPep8NamingInspection" enabled="true" level="WEAK WARNING" enabled_by_default="true">
+      <option name="ignoredErrors">
+        <list>
+          <option value="N806" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
