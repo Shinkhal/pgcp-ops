@@ -1,8 +1,23 @@
 from pyspark.sql import SparkSession
 
-"""
-Lazy Transformation VS Eager Transformation
-Lazy Transformation: In lazy transformation, the execution of the transformation is deferred until an action is called. This means that the transformation is not executed immediately, but rather it is recorded in a lineage graph. When an action is called, Spark will optimize the execution plan and execute the transformations in a single pass. This allows Spark to optimize the execution plan and reduce the amount of data that needs to be shuffled across the network. Examples of lazy transformations include map, filter, and flatMap.
-Eager Transformation: In eager transformation, the execution of the transformation is immediate and the result is returned to the driver program. This means that the transformation is executed immediately and the result is returned to the driver program. Eager transformations are typically used for small datasets that can fit in memory. Examples of eager transformations include collect, count, and reduce.    
-"""
+# Transformations (map, filter, flatMap) build RDD lineage lazily.
+# Actions (collect, count, reduce) trigger execution of that lineage.
+# collect returns all results to the driver, so use it only for small datasets.
 
+spark = SparkSession.builder.master("local[*]").appName("LazyEvaluation").getOrCreate()
+sc = spark.sparkContext
+sc.setLogLevel("WARN")
+
+try:
+    numbers = sc.parallelize([1, 2, 3, 4, 5], numSlices=2)
+
+    # No action has been called: these transformations build lineage.
+    squares = numbers.map(lambda n: n ** 2)
+    filtered = squares.filter(lambda n: n > 10)
+    print("Transformations defined; no action has been called.")
+
+    # Actions trigger computation.
+    print("Filtered squares:", filtered.collect())
+    print("Count:", filtered.count())
+finally:
+    spark.stop()

@@ -3,10 +3,10 @@ services:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: wpdb
-      MYSQL_USER: shinkhal
-      MYSQL_PASSWORD: password@123
-      MYSQL_ROOT_PASSWORD: notSecureChangeMe
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in .env}
+      MYSQL_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
     volumes:
       - mysql_data:/var/lib/mysql
 
@@ -29,9 +29,9 @@ services:
       - '8000:80'
     environment:
       WORDPRESS_DB_HOST: mysql8
-      WORDPRESS_DB_USER: shinkhal
-      WORDPRESS_DB_PASSWORD: password@123
-      WORDPRESS_DB_NAME: wpdb
+      WORDPRESS_DB_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in .env}
     volumes:
       - wordpress_data:/var/www/html
 

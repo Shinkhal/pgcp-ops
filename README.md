@@ -68,11 +68,24 @@ DevOps, CI/CD pipelines, and cloud computing for AI/ML applications.
 pgcp-ops/
 ├── DAY1/
 │   ├── data.txt
-│   ├── ex1.py
+│   ├── ex01.py
 │   ├── ex02.py
 │   ├── ex03_mapper.py
-│   └── ex03_reducer.py
+│   ├── ex03_reducer.py
+│   ├── ex04.py
+│   ├── ex05.py
+│   └── ex06.py
+├── DAY4/
+│   ├── ex1/
+│   │   ├── .env.example
+│   │   └── docker-compose.yaml
+│   └── ex2/
+│       ├── Dockerfile
+│       ├── docker-compose.yaml
+│       └── src/
+│           └── index.html
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
@@ -84,7 +97,10 @@ files and deployment scripts will be added as the module progresses.
 
 | Day | Topics | Directory |
 |---|---|---|
-| Day 01 | Python and MapReduce Exercises | [DAY1](./DAY1/) |
+| Day 01 | Python word count, MapReduce, Spark, RDDs, lazy evaluation, map, flatMap and reduceByKey | [DAY1](./DAY1/) |
+| Day 02 | Pending classroom practicals | — |
+| Day 03 | Pending classroom practicals | — |
+| Day 04 | Docker Compose, WordPress, MySQL, phpMyAdmin and Nginx static website | [DAY4](./DAY4/) |
 
 ## Technologies and Tools
 
@@ -156,15 +172,65 @@ Install dependencies as required by individual practicals.
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install pyspark pandas numpy
+python -m pip install -r requirements.txt
 ```
 
 ### Run a Practical
 
 ```bash
-cd DAY1
-python ex1.py
+python DAY1/ex01.py
+python DAY1/ex04.py
+python DAY1/ex05.py
+python DAY1/ex06.py
 ```
+
+### Run the MapReduce Word Count
+
+From the repository root, using a shell with the `sort` command:
+
+```bash
+python DAY1/ex03_mapper.py < DAY1/data.txt | sort | python DAY1/ex03_reducer.py
+```
+
+The mapper emits word/count pairs; sorting groups equal words before the reducer.
+
+### Day 4: Docker Compose
+
+Install Docker with the Compose plugin before running these exercises.
+
+**Exercise 1 — WordPress, MySQL and phpMyAdmin**
+
+```bash
+cd DAY4/ex1
+cp .env.example .env
+```
+
+Edit `.env` to choose unique local passwords, then run:
+
+```bash
+docker compose up -d
+docker compose ps
+```
+
+- WordPress: http://localhost:8000
+- phpMyAdmin: http://localhost:8080
+
+Stop the services with `docker compose down`. Existing MySQL volumes retain
+their original database credentials; changing the environment variables does
+not update an initialized database. If reusing an existing installation,
+coordinate credential changes with MySQL and WordPress; do not remove volumes
+unless you intend to delete the stored data.
+
+**Exercise 2 — Nginx static website**
+
+From the repository root:
+
+```bash
+cd DAY4/ex2
+docker compose up -d --build
+```
+
+Open http://localhost:8888. Stop the container with `docker compose down`.
 
 ## Learning Objectives
 
