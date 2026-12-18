@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    container_name: testwebsite
+    restart: unless-stopped
+    ports:
+      - '8888:80'
